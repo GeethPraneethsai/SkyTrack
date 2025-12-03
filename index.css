@@ -1,0 +1,340 @@
+body{
+    background: url('back10.png');
+    background-position: bottom;
+    background-attachment: fixed;
+    font-family: "comfortaa", sans-serif;
+    color: white;
+}
+.searchBar
+{
+    height: 10vh;
+    background: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.inputfield
+{
+    outline: none;
+}
+.searchbarparentDiv
+{
+    width: 50%;
+    height: fit-content;
+    position: relative;
+    padding-top: 25px;
+    padding-bottom: 25px;
+    color: black;
+}
+.inputfield
+{
+    width: 100%;
+    border-radius: 25px;
+    padding: 10px;
+}
+.searchIcon
+{
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+}
+.searchIcon:hover
+{
+    cursor: pointer;
+}
+.mainContentParentDiv
+{
+    height: 90vh;
+    flex-direction:row;
+}
+.leftDiv
+{
+    width: 30%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.leftChild{
+  background: rgba(212, 212, 212, 0.4);
+  width: 85%;
+  height: 40vh;
+  margin: auto;
+  border-radius: 15px;
+  backdrop-filter: blur(15px);
+}
+.currentTempDiv h6
+{
+    font-size:large;
+}
+#cityName
+{
+    font-size: xx-large;
+}
+#cityTemp
+{
+    font-size: x-large;
+}
+.rightDiv
+{
+    width: 70%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+#cominfourDaystitle
+{
+    font-size: x-large;
+}
+.rightRow
+{
+ height: 27vh;
+ width: 100%;
+ 
+}
+.extraMetric{
+      background: rgba(212, 212, 212, 0.4);
+      padding:2% 2%;
+      width: fit-content;
+      border-radius: 15px;
+      align-items: center;
+}
+.rowTwoDiv{
+    background: rgba(212, 212, 212, 0.4);
+    backdrop-filter: blur(15px);
+    width:45%;
+    height: 85%;
+    border-radius: 15px;
+}
+.todayTemp
+{
+   background: rgba(212, 212, 212, 0.4);
+   width: fit-content;
+   padding: 15px;
+   border-radius: 15px;
+   backdrop-filter: blur(15px);
+   text-align: center;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+   gap: 10px;
+}
+/* Card animation + hover */
+.leftChild,
+.extraMetric,
+.rowTwoDiv,
+.todayTemp {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeUp 0.5s ease-out forwards;
+}
+
+.leftChild { animation-delay: 0.05s; }
+.rightRow.rowOne .extraMetric:nth-child(1) { animation-delay: 0.1s; }
+.rightRow.rowOne .extraMetric:nth-child(2) { animation-delay: 0.15s; }
+.rightRow.rowOne .extraMetric:nth-child(3) { animation-delay: 0.2s; }
+.rightRow.rowOne .extraMetric:nth-child(4) { animation-delay: 0.25s; }
+
+.rowTwoDiv:nth-child(1) { animation-delay: 0.3s; }
+.rowTwoDiv:nth-child(2) { animation-delay: 0.35s; }
+
+.todayTemp { animation-delay: 0.4s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.leftChild:hover,
+.extraMetric:hover,
+.rowTwoDiv:hover,
+.todayTemp:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+  transition: all 0.25s ease-out;
+}
+
+/* Scrollbar for Today row on desktop too */
+.rowThree > .d-flex {
+  overflow-x: auto;
+  gap: 10px;
+}
+.rowThree > .d-flex::-webkit-scrollbar {
+  height: 6px;
+}
+.rowThree > .d-flex::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.3);
+  border-radius: 10px;
+}
+
+@media only screen and (max-width: 767px) {
+
+  body {
+    background-position: center;
+    background-size: cover;
+  }
+
+  /* Search bar */
+  .searchBar {
+    height: auto;
+    padding: 10px 0;
+  }
+
+  .searchbarparentDiv {
+    width: 90%;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .inputfield {
+    border-radius: 20px;
+    padding: 8px 40px 8px 12px; /* space for icon */
+    font-size: 14px;
+  }
+
+  .searchIcon {
+    width: 30px;
+    height: 30px;
+    right: 8px;
+  }
+
+  /* Main layout */
+  .mainContentParentDiv {
+    flex-direction: column;
+    height: auto;
+    padding: 10px 0 20px;
+    gap: 15px;
+  }
+
+  .leftDiv,
+  .rightDiv {
+    width: 100%;
+    height: auto;
+  }
+
+  .leftChild {
+    width: 90%;
+    height: auto;
+    padding: 12px !important;
+    margin-bottom: 12px;
+  }
+
+  .currentTempDiv h6 {
+    font-size: 14px;
+  }
+
+  #cityName {
+    font-size: 20px;
+  }
+
+  #citytemp,
+  #cityTemp {
+    font-size: 18px;
+  }
+
+  #cominfourDaystitle {
+    font-size: 16px;
+  }
+
+  .forecastRow {
+    flex-direction: row;
+    gap: 8px;
+    padding: 6px !important;
+  }
+
+  .forecastRow h6 {
+    font-size: 12px;
+    margin: 0 !important;
+  }
+
+  /* Right side rows */
+  .rightRow {
+    height: auto;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 10px;
+  }
+
+  .extraMetric {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .extraMetric img {
+    width: 28px;
+  }
+
+  .extraMetric h6 {
+    font-size: 13px;
+  }
+
+  .rowTwoDiv {
+    width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+  }
+
+  .AQI .d-flex {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .AQI img {
+    width: 32px;
+    margin-right: 8px;
+  }
+
+  .sunRise .d-flex {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sunriseDiv,
+  .sunsetDiv {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .sunriseDiv img {
+    width: 60px;
+  }
+
+  .sunsetDiv img {
+    width: 50px;
+  }
+
+  .sunRise h5 {
+    font-size: 16px;
+  }
+
+  /* Today row */
+  .rowThree > .d-flex {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+  }
+
+  .todayTemp {
+    min-width: 90px;
+    padding: 10px;
+  }
+
+  .todayTemp h5 {
+    font-size: 14px;
+  }
+
+  .todayTemp h6 {
+    font-size: 12px;
+  }
+
+}
